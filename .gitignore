@@ -42,3 +42,4 @@ replay_*.log
 genJava/
 .vscode/launch.json
 res/server/data/hrt_worldgen/lithostitched/biome_injector/generated
+*.md
