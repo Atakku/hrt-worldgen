@@ -1,5 +1,12 @@
 {
-  "type": "hrt_worldgen:cell_noise",
-  "argument": "hrt_worldgen:raw_temperature",
-  "edge_noise": "hrt_worldgen:noise/edge"
+  "type": "minecraft:range_choice",
+  "input": "hrt_worldgen:mountain",
+  "min_inclusive": 1.0,
+  "max_exclusive": 100000.0,
+  "when_in_range": {
+    "type": "hrt_worldgen:cell_noise",
+    "argument": "hrt_worldgen:raw_temperature",
+    "edge_noise": "hrt_worldgen:noise/edge"
+  },
+  "when_out_of_range": "hrt_worldgen:raw_temperature"
 }

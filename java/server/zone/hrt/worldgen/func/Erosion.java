@@ -6,10 +6,8 @@ package zone.hrt.worldgen.func;
 
 import java.util.List;
 
-import net.minecraft.util.CubicSpline;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.util.Mth;
-import net.minecraft.util.ToFloatFunction;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.phys.Vec3;
 
@@ -17,27 +15,13 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import zone.hrt.worldgen.Worldgen;
 import zone.hrt.worldgen.Util;
 
-public record Erosion(DensityFunction temperature, DensityFunction edgeNoise, DensityFunction mountainNoise)
+public record Erosion(DensityFunction mountain, DensityFunction edgeNoise)
     implements DensityFunction.SimpleFunction {
   public static final KeyDispatchDataCodec<Erosion> CODEC_HOLDER = KeyDispatchDataCodec
       .of(RecordCodecBuilder.mapCodec(instance -> instance.group(
-          DensityFunction.HOLDER_HELPER_CODEC.fieldOf("temperature").forGetter(Erosion::temperature),
-          DensityFunction.HOLDER_HELPER_CODEC.fieldOf("edge_noise").forGetter(Erosion::edgeNoise),
-          DensityFunction.HOLDER_HELPER_CODEC.fieldOf("mountain_noise").forGetter(Erosion::mountainNoise))
+          DensityFunction.HOLDER_HELPER_CODEC.fieldOf("mountain").forGetter(Erosion::mountain),
+          DensityFunction.HOLDER_HELPER_CODEC.fieldOf("edge_noise").forGetter(Erosion::edgeNoise))
           .apply(instance, Erosion::new)));
-
-  private static final CubicSpline<Float, ToFloatFunction<Float>> MNT_SPLINE;
-  static {
-    float radius = 0.1f;
-
-    CubicSpline.Builder<Float, ToFloatFunction<Float>> spline = CubicSpline.builder(ToFloatFunction.IDENTITY);
-    for (float peak : new float[] { -0.45f, 0.55f }) {
-      spline = spline.addPoint(peak - radius, 0.5f, 0f);
-      spline = spline.addPoint(peak, 0f, 0f);
-      spline = spline.addPoint(peak + radius, 0.5f, 0f);
-    }
-    MNT_SPLINE = spline.build();
-  }
 
   public double compute(DensityFunction.FunctionContext pos) {
     if (Util.isOutside(pos, Worldgen.R_BLOCKS))
@@ -47,7 +31,6 @@ public record Erosion(DensityFunction temperature, DensityFunction edgeNoise, De
     List<Vec3> positions = Util.getNearestPoints(pos, samplePos).toList();
     Vec3 a = positions.get(0);
 
-    double mountain = MNT_SPLINE.apply((float) (temperature.compute(pos) + mountainNoise.compute(pos)));
     double plateau = Util.sample(a.x, a.z) * 0.1;
 
     double edgeDist = Util.minEdge(samplePos, positions);
@@ -58,7 +41,7 @@ public record Erosion(DensityFunction temperature, DensityFunction edgeNoise, De
     double startTresh = Math.max(0, endTresh - 20 - plateau * 2000);
 
     double delta = Math.clamp((riverDist - startTresh) / (endTresh - startTresh), 0, 1);
-    return Math.min(mountain, Mth.lerp(delta, 0.5, 0.325 - plateau));
+    return Math.min(mountain.compute(pos) * 0.5f, Mth.lerp(delta, 0.5, 0.325 - plateau));
   }
 
   @Override
@@ -68,17 +51,17 @@ public record Erosion(DensityFunction temperature, DensityFunction edgeNoise, De
 
   @Override
   public DensityFunction mapAll(Visitor visitor) {
-    return visitor.apply(new Erosion(temperature.mapAll(visitor), edgeNoise.mapAll(visitor), mountainNoise.mapAll(visitor)));
+    return visitor.apply(new Erosion(mountain.mapAll(visitor), edgeNoise.mapAll(visitor)));
   }
 
   @Override
   public double minValue() {
-    return MNT_SPLINE.minValue();
+    return mountain.minValue();
   }
 
   @Override
   public double maxValue() {
-    return MNT_SPLINE.maxValue();
+    return mountain.maxValue();
   }
 
   @Override

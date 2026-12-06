@@ -67,8 +67,8 @@ public final class Util {
   }
 
   public static final Vec3 getPoint(int cx, int cz) {
-    double x = ((sample(cx, cz) - 0.5f) * 0.9f + cx) * Worldgen.CELL_SIZE;
-    double z = ((sample(cz, cx) - 0.5f) * 0.9f + cz) * Worldgen.CELL_SIZE;
+    double x = ((sample(cx, cz) - 0.5f) * 0.8f + cx) * Worldgen.CELL_SIZE;
+    double z = ((sample(cz, cx) - 0.5f) * 0.8f + cz) * Worldgen.CELL_SIZE;
     return new Vec3(x, Math.abs(cx + cz) % 2 - 0.5, z);
   }
 
@@ -91,5 +91,15 @@ public final class Util {
 
   public static final boolean isOutside(int x, int z, int b) {
     return x >= b || z >= b || x < -b || z < -b;
+  }
+
+  private static final double TILT_FACTOR = 0.5;
+
+  public static final double lon(FunctionContext pos) {
+    return (pos.blockX() * TILT_FACTOR + pos.blockZ() * (2.0 - TILT_FACTOR));
+  }
+
+  public static final double lat(FunctionContext pos) {
+    return (pos.blockX() * (2.0 - TILT_FACTOR) - pos.blockZ() * TILT_FACTOR);
   }
 }

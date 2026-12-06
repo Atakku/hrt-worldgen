@@ -24,7 +24,7 @@ public record Vegetation(DensityFunction temperature, DensityFunction noise) imp
 
     double temp = this.temperature.compute(pos);
     double noise = this.noise.compute(pos);
-    double raw = (pos.blockX() * 1.5 - pos.blockZ() * 0.5) / (2d * Worldgen.CR_BLOCKS);
+    double raw = Util.lat(pos) / (2d * Worldgen.CR_BLOCKS);
 
     return Mth.clamp(Mth.lerp(temp * temp, raw / 1.75, raw) + noise, -1, 1);
   }

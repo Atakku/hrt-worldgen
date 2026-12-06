@@ -1,0 +1,5 @@
+{
+  "type": "hrt_worldgen:mountain",
+  "temperature": "hrt_worldgen:raw_temperature",
+  "mountain_noise": "hrt_worldgen:noise/mountain"
+}

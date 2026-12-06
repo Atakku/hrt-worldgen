@@ -56,6 +56,7 @@ public class Worldgen {
       helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "cell_noise"), CellNoise.CODEC_HOLDER.codec());
       helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "continents"), Continents.CODEC_HOLDER.codec());
       helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "erosion"), Erosion.CODEC_HOLDER.codec());
+      helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "mountain"), Mountain.CODEC_HOLDER.codec());
       helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "ridge"), Ridge.CODEC_HOLDER.codec());
       helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "temperature"), Temperature.CODEC_HOLDER.codec());
       helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "vegetation"), Vegetation.CODEC_HOLDER.codec());

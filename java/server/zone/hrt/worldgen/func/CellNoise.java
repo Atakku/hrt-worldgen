@@ -5,7 +5,9 @@
 package zone.hrt.worldgen.func;
 
 import net.minecraft.util.KeyDispatchDataCodec;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.phys.Vec3;
 
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -16,7 +18,7 @@ public record CellNoise(DensityFunction argument, DensityFunction noise) impleme
   public static final KeyDispatchDataCodec<CellNoise> CODEC_HOLDER = KeyDispatchDataCodec
       .of(RecordCodecBuilder.mapCodec(instance -> instance.group(
           DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(CellNoise::argument),
-          DensityFunction.HOLDER_HELPER_CODEC.fieldOf("edge_noise").forGetter(CellNoise::noise))
+          DensityFunction.HOLDER_HELPER_CODEC.optionalFieldOf("edge_noise", DensityFunctions.constant(0.0)).forGetter(CellNoise::noise))
           .apply(instance, CellNoise::new)));
 
   public double compute(DensityFunction.FunctionContext pos) {

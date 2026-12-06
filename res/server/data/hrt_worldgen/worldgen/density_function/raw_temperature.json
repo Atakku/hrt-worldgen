@@ -1,4 +1,4 @@
 {
   "type": "hrt_worldgen:temperature",
-  "noise": "hrt_worldgen:noise/global"
+  "shift": "hrt_worldgen:noise/temperature"
 }

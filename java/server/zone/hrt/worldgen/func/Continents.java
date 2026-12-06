@@ -24,7 +24,7 @@ public record Continents(DensityFunction noise) implements DensityFunction.Simpl
 
     double noise = this.noise.compute(pos);
     double worldDelta = edgeRatio(pos, 4096, Worldgen.CR_BLOCKS + 2048) + noise;
-    double world = Mth.lerp(Math.clamp(worldDelta, 0, 1), 1.7, 0);
+    double world = Mth.clampedLerp(1.7, 0, worldDelta);
     return Mth.lerp(edgeRatio(pos, 1536, Worldgen.R_BLOCKS - 256), world, 0.25);
   }
 
