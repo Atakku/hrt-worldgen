@@ -1,0 +1,4 @@
+{
+  "type": "hrt_worldgen:cell_id",
+  "edge_noise": "hrt_worldgen:noise/edge"
+}

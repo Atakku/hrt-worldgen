@@ -1,14 +1,13 @@
 {
   "replace": false,
   "values": [
-
-      "minecraft:sulfur_caves",
-      "regions_unexplored:redstone_caves",
-      "regions_unexplored:bioshroom_caves",
-      "minecraft:lush_caves",
-      "minecraft:deep_dark",
-      "regions_unexplored:prismachasm",
-      "regions_unexplored:inferno",
+    "minecraft:sulfur_caves",
+    "regions_unexplored:redstone_caves",
+    "regions_unexplored:bioshroom_caves",
+    "minecraft:lush_caves",
+    "minecraft:deep_dark",
+    "regions_unexplored:prismachasm",
+    "regions_unexplored:inferno",
     "minecraft:dripstone_caves",
     "regions_unexplored:orchard",
     "regions_unexplored:silver_birch_forest",

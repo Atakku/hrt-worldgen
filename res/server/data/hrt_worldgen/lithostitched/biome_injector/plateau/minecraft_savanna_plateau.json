@@ -1,0 +1,20 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": "#hrt_worldgen:plateau_targets",
+  "replacement": "minecraft:savanna_plateau",
+  "parameters": {
+    "hrt_worldgen:raw_erosion": [
+      0.05,
+      0.37
+    ],
+    "depth": [
+      -1.0,
+      0.75
+    ],
+    "hrt_worldgen:raw_cell_id": [
+      0.5,
+      1.0
+    ]
+  }
+}

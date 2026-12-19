@@ -53,6 +53,7 @@ public class Worldgen {
 
   private void registerDensityFunctionTypes(final RegisterEvent event) {
     event.register(Registries.DENSITY_FUNCTION_TYPE, helper -> {
+      helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "cell_id"), CellId.CODEC_HOLDER.codec());
       helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "cell_noise"), CellNoise.CODEC_HOLDER.codec());
       helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "continents"), Continents.CODEC_HOLDER.codec());
       helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "erosion"), Erosion.CODEC_HOLDER.codec());
