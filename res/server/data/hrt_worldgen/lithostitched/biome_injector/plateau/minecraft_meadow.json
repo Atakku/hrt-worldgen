@@ -1,6 +1,7 @@
 {
   "type": "lithostitched:replace_partially",
   "dimension": "minecraft:overworld",
+  "priority": 200,
   "targets": "#hrt_worldgen:plateau_targets",
   "replacement": "minecraft:meadow",
   "parameters": {

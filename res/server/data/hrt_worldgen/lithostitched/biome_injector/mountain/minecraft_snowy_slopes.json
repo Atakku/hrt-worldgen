@@ -1,6 +1,7 @@
 {
   "type": "lithostitched:replace_partially",
   "dimension": "minecraft:overworld",
+  "priority": 100,
   "targets": "#hrt_worldgen:mountain_targets",
   "replacement": "minecraft:snowy_slopes",
   "parameters": {
