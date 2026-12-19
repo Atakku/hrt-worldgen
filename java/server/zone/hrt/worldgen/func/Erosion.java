@@ -23,6 +23,8 @@ public record Erosion(DensityFunction mountain, DensityFunction edgeNoise)
           DensityFunction.HOLDER_HELPER_CODEC.fieldOf("edge_noise").forGetter(Erosion::edgeNoise))
           .apply(instance, Erosion::new)));
 
+  private static final double FAC = 0f;
+
   public double compute(DensityFunction.FunctionContext pos) {
     if (Util.isOutside(pos, Worldgen.R_BLOCKS))
       return 0;
@@ -41,7 +43,11 @@ public record Erosion(DensityFunction mountain, DensityFunction edgeNoise)
     double startTresh = Math.max(0, endTresh - 20 - plateau * 2000);
 
     double delta = Math.clamp((riverDist - startTresh) / (endTresh - startTresh), 0, 1);
-    return Math.min(mountain.compute(pos) * 0.5f, Mth.lerp(delta, 0.5, 0.325 - plateau));
+
+    double mountain = this.mountain.compute(pos) * (0.51f + FAC) ;
+    double terrain = Mth.lerp(delta, 0.5, 0.325 - plateau);
+
+    return Math.copySign(Math.min(mountain, terrain), mountain < terrain + FAC ? -1 : 1);
   }
 
   @Override

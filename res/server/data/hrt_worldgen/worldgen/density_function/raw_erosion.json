@@ -1,0 +1,5 @@
+{
+  "type": "hrt_worldgen:erosion",
+  "mountain": "hrt_worldgen:mountain",
+  "edge_noise": "hrt_worldgen:noise/edge"
+}
