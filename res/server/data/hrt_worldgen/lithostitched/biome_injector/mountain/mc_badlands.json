@@ -6,7 +6,7 @@
   "replacement": "minecraft:badlands",
   "parameters": {
     "hrt_worldgen:raw_erosion": [
-      -0.35,
+      -0.29,
       -0.25
     ],
     "temperature": [
@@ -16,6 +16,10 @@
     "depth": [
       -1.0,
       0.75
+    ],
+    "tectonic:__constants/noise/continents": [
+      0.4,
+      2.0
     ]
   }
 }

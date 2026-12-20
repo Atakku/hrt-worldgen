@@ -25,7 +25,7 @@ public record Mountain(DensityFunction temperature, DensityFunction mountainNois
   private static final CubicSpline<Float, ToFloatFunction<Float>> MNT_SPLINE;
   static {
     float radius = 0.001f;
-    float derivative = 15f;
+    float derivative = 10f;
 
     CubicSpline.Builder<Float, ToFloatFunction<Float>> spline = CubicSpline.builder(ToFloatFunction.IDENTITY);
     for (float peak : new float[] { -0.45f, 0.55f }) {

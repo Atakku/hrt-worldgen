@@ -31,7 +31,7 @@ public record Ridge(DensityFunction edgeNoise) implements DensityFunction.Simple
     spline = spline.addPoint(-Worldgen.RIVER, -0.08f, 0f);
     spline = spline.addPoint(Worldgen.RIVER, 0.08f, 0f);
     spline = spline.addPoint(Worldgen.RIVER + Worldgen.BANK, 0.08f, 0f);
-    spline = spline.addPoint((float) (Worldgen.CELL_SIZE / 3), 0.11f, 0f);
+    spline = spline.addPoint(Worldgen.CELL_SIZE / 3f, 0.11f, 0f);
 
     SPLINE = spline.build();
   }

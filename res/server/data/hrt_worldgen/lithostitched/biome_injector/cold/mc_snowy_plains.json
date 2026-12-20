@@ -1,0 +1,20 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": "#hrt_worldgen:surface_targets",
+  "replacement": "minecraft:snowy_plains",
+  "parameters": {
+    "temperature": [
+      -0.8,
+      -0.45
+    ],
+    "humidity": [
+      -1.0,
+      -0.3
+    ],
+    "tectonic:__constants/noise/continents": [
+      0.4,
+      2.0
+    ]
+  }
+}

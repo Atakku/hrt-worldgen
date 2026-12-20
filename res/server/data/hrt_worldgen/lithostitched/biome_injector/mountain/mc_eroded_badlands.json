@@ -16,6 +16,10 @@
     "depth": [
       -1.0,
       0.75
+    ],
+    "tectonic:__constants/noise/continents": [
+      0.4,
+      2.0
     ]
   }
 }

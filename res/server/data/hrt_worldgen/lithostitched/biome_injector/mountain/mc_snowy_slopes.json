@@ -3,11 +3,11 @@
   "dimension": "minecraft:overworld",
   "priority": 100,
   "targets": "#hrt_worldgen:mountain_targets",
-  "replacement": "minecraft:frozen_peaks",
+  "replacement": "minecraft:snowy_slopes",
   "parameters": {
     "hrt_worldgen:raw_erosion": [
-      -0.05,
-      0.0
+      -0.29,
+      -0.05
     ],
     "temperature": [
       -1.0,
@@ -16,6 +16,10 @@
     "depth": [
       -1.0,
       0.75
+    ],
+    "tectonic:__constants/noise/continents": [
+      0.4,
+      2.0
     ]
   }
 }

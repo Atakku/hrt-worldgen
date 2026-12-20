@@ -21,9 +21,9 @@ public final class Util {
   private static final HashFunction MUR = Hashing.murmur3_32_fixed(0);
 
   public static final Vec3 getSamplePos(DensityFunction noise, FunctionContext pos) {
-    double nx = noise.compute(new SinglePointContext(pos.blockX(), 0, pos.blockZ()));
-    double nz = noise.compute(new SinglePointContext(pos.blockX(), 10000, pos.blockZ()));
-    return new Vec3(pos.blockX() + nx * Worldgen.CELL_SIZE, 0, pos.blockZ() + nz * Worldgen.CELL_SIZE);
+    double nx = noise.compute(new SinglePointContext(pos.blockX(), -4 * Worldgen.CELL_SIZE, pos.blockZ()));
+    double nz = noise.compute(new SinglePointContext(pos.blockX(), 4 * Worldgen.CELL_SIZE, pos.blockZ()));
+    return new Vec3(pos.blockX() + nx * Worldgen.CELL_SIZE / 2f, 0, pos.blockZ() + nz * Worldgen.CELL_SIZE / 2f);
   }
 
   public static double smoothstep(double start, double end, double x) {
@@ -51,10 +51,22 @@ public final class Util {
   }
 
   public static final List<Vec3> getAreaPoints(int x, int z) {
-    int xd = (int) Math.round(x / Worldgen.CELL_SIZE);
-    int zd = (int) Math.round(z / Worldgen.CELL_SIZE);
+    int xd = (int) Math.round(x / (double)Worldgen.CELL_SIZE);
+    int zd = (int) Math.round(z / (double)Worldgen.CELL_SIZE);
 
     return List.of(
+        getPoint(xd - 2, zd - 1),
+        getPoint(xd - 2, zd),
+        getPoint(xd - 2, zd + 1),
+        getPoint(xd + 2, zd - 1),
+        getPoint(xd + 2, zd),
+        getPoint(xd + 2, zd + 1),
+        getPoint(xd - 1, zd - 2),
+        getPoint(xd, zd - 2),
+        getPoint(xd + 1, zd - 2),
+        getPoint(xd - 1, zd + 2),
+        getPoint(xd, zd + 2),
+        getPoint(xd + 1, zd + 2),
         getPoint(xd - 1, zd - 1),
         getPoint(xd - 1, zd),
         getPoint(xd - 1, zd + 1),
@@ -67,8 +79,9 @@ public final class Util {
   }
 
   public static final Vec3 getPoint(int cx, int cz) {
-    double x = ((sample(cx, cz) - 0.5f) * 0.8f + cx) * Worldgen.CELL_SIZE;
-    double z = ((sample(cz, cx) - 0.5f) * 0.8f + cz) * Worldgen.CELL_SIZE;
+    double shift = cx % 2 == 0 ? Worldgen.CELL_SIZE / 2f : 0;
+    double x = ((sample(cx, cz) - 0.5f) * 0.75f + cx) * Worldgen.CELL_SIZE;
+    double z = ((sample(cz, cx) - 0.5f) * 0.75f + cz) * Worldgen.CELL_SIZE + shift;
     return new Vec3(x, Math.abs(cx + cz) % 2 - 0.5, z);
   }
 

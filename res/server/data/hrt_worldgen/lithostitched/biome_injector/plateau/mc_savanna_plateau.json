@@ -16,6 +16,10 @@
     "hrt_worldgen:raw_cell_id": [
       0.5,
       1.0
+    ],
+    "tectonic:__constants/noise/continents": [
+      0.4,
+      2.0
     ]
   }
 }
