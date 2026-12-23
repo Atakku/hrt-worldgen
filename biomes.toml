@@ -1,0 +1,143 @@
+temp = [
+  -1.0,
+  # CONTINENT EDGE
+  -0.75,
+  -0.68,
+  -0.61,
+  # MOUNTAIN EDGE -0.50
+  -0.45,
+  # MOUNTAIN EDGE -0.40
+  -0.30,
+  -0.20,
+  -0.10,
+  0,
+  0.10,
+  0.20,
+  0.30,
+  0.40,
+  # MOUNTAIN EDGE 0.50
+  0.55,
+  # MOUNTAIN EDGE 0.60
+  0.66,
+  0.73,
+  0.80,
+  # CONTINENT EDGE
+  1.0
+]
+
+world = [
+# - 0.9    - 0.7    - 0.5    - 0.3   - 0.1    + 0.1    + 0.3    + 0.5   + 0.7    + 0.9
+["#881","#881","#881","#dc4","#dc4","#dc4","#dc4","#dc4","#dc4","#dc4",],
+["#364","#364","#0e3","#0e3","#0e3","#05d","#05d","#05d","#05d","#05d",],
+["#364","#364","#46a","#46a","#46a","#60f","#60f","#efc","#efc","#efc",],
+# MOUNTAIN MIDPOINT -0.45
+["#a9a","#a9a","#667","#f70","#f70","#7d9","#7d9","#b02","#f41","#f41",],
+["#4d8","#977","#667","#0ce","#0ce","#13f","#41e","#b02","#3b3","#3b3",],
+["#4d8","#977","#667","#529","#0e9","#13f","#6a9","#3b3","#ea9","#ea9",],
+["#196","#ad0","#529","#529","#0e9","#290","#fac","#aa1","#aa1","#aa1",],
+["#ad0","#bd7","#3a7","#6ae","#0fd","#290","#fac","#515","#515","#754",],
+["#bd7","#bd7","#be3","#6ae","#7a0","#20e","#fac","#515","#754","#754",],
+["#e14","#e14","#7bc","#be3","#eae","#fc4","#91b","#297","#ddd","#fbc",],
+["#750","#d64","#d64","#7bc","#ed8","#91b","#adc","#050","#050","#d47",],
+["#883","#883","#3b6","#ed8","#242","#242","#adc","#d05","#d05","#d47",],
+# MOUNTAIN MIDPOINT -0.55
+["#52f","#52f","#52f","#e1a","#e1a","#e1a","#52f","#52f","#52f","#52f",],
+["#e4f","#e4f","#e4f","#335","#335","#335","#335","#6fe","#6fe","#6fe",],
+["#e4f","#e4f","#e4f","#335","#335","#335","#6fe","#6fe","#6fe","#6fe",],
+]
+
+[palette.snow]
+"#05d" = "regions_unexplored:frozen_pine_taiga"
+"#0e3" = "regions_unexplored:icy_heights"
+"#364" = "minecraft:snowy_plains"
+"#46a" = "minecraft:grove"
+"#60f" = "minecraft:snowy_taiga"
+"#881" = "minecraft:ice_spikes"
+"#dc4" = "regions_unexplored:spires"
+"#efc" = "regions_unexplored:cold_boreal_taiga"
+"snowy_slopes" = "minecraft:snowy_slopes"
+
+[palette.taiga]
+"#13f" = "regions_unexplored:boreal_taiga"
+"#3b3" = "regions_unexplored:pine_taiga"
+"#41e" = "regions_unexplored:old_growth_boreal_taiga"
+"#6a9" = "regions_unexplored:old_growth_golden_boreal_taiga"
+"#7d9" = "minecraft:taiga"
+"#b02" = "minecraft:old_growth_spruce_taiga"
+"#ea9" = "minecraft:old_growth_pine_taiga"
+"#f41" = "regions_unexplored:fen"
+"pine_slopes" = "regions_unexplored:pine_slopes"
+"towering_cliffs" = "regions_unexplored:towering_cliffs"
+"wisteria_grove" = "regions_unexplored:wisteria_grove"
+
+[palette.dark_forest]
+"#515" = "regions_unexplored:fungal_fen"
+"#fac" = "regions_unexplored:redwoods"
+"#290" = "regions_unexplored:sparse_redwoods"
+"#aa1" = "regions_unexplored:blackwood_taiga"
+"#754" = "minecraft:dark_forest"
+"pale_garden" = "minecraft:pale_garden"
+"ashen_woodland" = "regions_unexplored:ashen_woodland"
+"wisteria_grove" = "regions_unexplored:wisteria_grove"
+
+[palette.jungle] # Jungle
+"#adc" = "regions_unexplored:rainforest"
+"#242" = "minecraft:jungle"
+"#050" = "!minecraft:bamboo_jungle"
+"#ed8" = "minecraft:sparse_jungle"
+"#d47" = "regions_unexplored:tropics"
+"#ddd" = "regions_unexplored:bayou"
+"#d05" = "regions_unexplored:eucalyptus_forest"
+"#297" = "regions_unexplored:bamboo_forest"
+"#91b" = "regions_unexplored:sparse_rainforest"
+"#fbc" = "regions_unexplored:old_growth_bayou"
+"magnolia_woodland" = "regions_unexplored:magnolia_woodland"
+
+[palette.forest] # Forest
+"#6ae" = "minecraft:birch_forest"
+"#3a7" = "minecraft:flower_forest"
+"#529" = "minecraft:forest"
+"#0fd" = "minecraft:old_growth_birch_forest"
+"#be3" = "minecraft:windswept_forest"
+"#0ce" = "regions_unexplored:autumnal_maple_forest"
+"#f70" = "regions_unexplored:maple_forest"
+"#0e9" = "regions_unexplored:old_growth_forest"
+"#7bc" = "regions_unexplored:orchard"
+"#626" = "regions_unexplored:silver_birch_forest"
+"#667" = "regions_unexplored:windswept_maple_forest"
+"cherry_grove" = "minecraft:cherry_grove"
+
+[palette.swamp] # Forest
+"#fc4" = "minecraft:mangrove_swamp"
+"#7a0" = "minecraft:swamp"
+"#eae" = "regions_unexplored:marsh"
+"#20e" = "regions_unexplored:willow_forest"
+"magnolia_woodland" = "regions_unexplored:magnolia_woodland"
+
+[palette.plains] # Plains
+"#ad0" = "minecraft:meadow"
+"#bd7" = "minecraft:plains"
+"#196" = "minecraft:sunflower_plains"
+"#e14" = "regions_unexplored:clover_plains"
+"#4d8" = "regions_unexplored:grassland"
+"#a9a" = "regions_unexplored:highland_fields"
+"#977" = "regions_unexplored:shrubland"
+"flower_fields"= "regions_unexplored:flower_fields"
+"poppy_fields" = "regions_unexplored:poppy_fields"
+"cherry_grove" = "minecraft:cherry_grove"
+
+[palette.savanna] # Savanna
+"#883" = "minecraft:savanna"
+"#3b6" = "regions_unexplored:baobab_savanna"
+"#d64" = "regions_unexplored:dry_bushland"
+"#750" = "regions_unexplored:prairie"
+"savanna_plateau" = "minecraft:savanna_plateau"
+"magnolia_woodland" = "regions_unexplored:magnolia_woodland"
+
+[palette.desert] # Desert
+"#e1a" = "minecraft:badlands"
+"#e4f" = "minecraft:desert"
+"#6fe" = "regions_unexplored:joshua_desert"
+"#52f" = "regions_unexplored:outback"
+"#335" = "regions_unexplored:saguaro_desert"
+"wooded_badlands" = "minecraft:wooded_badlands"

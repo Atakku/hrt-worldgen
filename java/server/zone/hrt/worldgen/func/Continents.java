@@ -23,17 +23,17 @@ public record Continents(DensityFunction noise) implements DensityFunction.Simpl
       return 0.25;
 
     double noise = this.noise.compute(pos);
-    double worldDelta = edgeRatio(pos, 4096, Worldgen.CR_BLOCKS + 2048) + noise;
+    double worldDelta = edgeRatio(Util.rotX(pos), Util.rotZ(pos), 4096, Worldgen.CR_BLOCKS + 2048) + noise;
     double world = Mth.clampedLerp(1.7, 0, worldDelta);
-    return Mth.lerp(edgeRatio(pos, 1536, Worldgen.R_BLOCKS - 256), world, 0.25);
+    return Mth.lerp(edgeRatio(pos.blockX(), pos.blockZ(), 1536, Worldgen.R_BLOCKS - 256), world, 0.25);
   }
 
-  private static final double edgeRatio(DensityFunction.FunctionContext pos, double size, double end) {
+  private static final double edgeRatio(double x, double z, double size, double end) {
     double start = end - size;
     double edge = start - size;
 
-    double distX = Math.min(Math.abs(pos.blockX()), end);
-    double distZ = Math.min(Math.abs(pos.blockZ()), end);
+    double distX = Math.min(Math.abs(x), end);
+    double distZ = Math.min(Math.abs(z), end);
 
     double edgeX = distX - edge;
     double edgeZ = distZ - edge;

@@ -21,8 +21,8 @@ public record Temperature(DensityFunction shift) implements DensityFunction.Simp
     if (Util.isOutside(pos, Worldgen.R_BLOCKS))
       return 0;
 
-    double raw = Util.lon(pos) / (2d * Worldgen.CR_BLOCKS);
-    double shift = this.shift.compute(new SinglePointContext((int) Util.lat(pos), 0, (int) (Util.lon(pos) / 10)));
+    double raw = (Util.rotZ(pos) / Worldgen.CR_BLOCKS + 0.05f) / 1.4f;
+    double shift = this.shift.compute(new SinglePointContext((int) Util.rotX(pos), 0, (int) (Util.rotZ(pos) / 10.)));
 
     return Mth.clamp(raw + shift, -1, 1);
   }

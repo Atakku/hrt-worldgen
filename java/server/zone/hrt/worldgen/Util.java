@@ -51,8 +51,8 @@ public final class Util {
   }
 
   public static final List<Vec3> getAreaPoints(int x, int z) {
-    int xd = (int) Math.round(x / (double)Worldgen.CELL_SIZE);
-    int zd = (int) Math.round(z / (double)Worldgen.CELL_SIZE);
+    int xd = (int) Math.round(x / (double) Worldgen.CELL_SIZE);
+    int zd = (int) Math.round(z / (double) Worldgen.CELL_SIZE);
 
     return List.of(
         getPoint(xd - 2, zd - 1),
@@ -106,13 +106,13 @@ public final class Util {
     return x >= b || z >= b || x < -b || z < -b;
   }
 
-  private static final double TILT_FACTOR = 0.5;
+  private static final double TILT_FACTOR = 0.4;
 
-  public static final double lon(FunctionContext pos) {
-    return (pos.blockX() * TILT_FACTOR + pos.blockZ() * (2.0 - TILT_FACTOR));
+  public static final double rotX(FunctionContext pos) {
+    return (pos.blockX() * Math.cos(TILT_FACTOR) - pos.blockZ() * Math.sin(TILT_FACTOR));
   }
 
-  public static final double lat(FunctionContext pos) {
-    return (pos.blockX() * (2.0 - TILT_FACTOR) - pos.blockZ() * TILT_FACTOR);
+  public static final double rotZ(FunctionContext pos) {
+    return (pos.blockX() * Math.sin(TILT_FACTOR) + pos.blockZ() * Math.cos(TILT_FACTOR));
   }
 }

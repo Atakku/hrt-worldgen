@@ -42,8 +42,8 @@ public class Worldgen {
   public static final int R_BLOCKS = R_CHUNKS * 16;
 
   // Cell width & borders
-  public static final int CELL_SIZE = 1024;
-  public static final int RIVER = 50;
+  public static final int CELL_SIZE = 896;
+  public static final int RIVER = 40;
   public static final int BANK = 5;
 
   public Worldgen(IEventBus bus) {

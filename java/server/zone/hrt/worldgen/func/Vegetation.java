@@ -11,22 +11,20 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import zone.hrt.worldgen.Util;
 import zone.hrt.worldgen.Worldgen;
 
-public record Vegetation(DensityFunction temperature, DensityFunction noise) implements DensityFunction.SimpleFunction {
+public record Vegetation(DensityFunction shift) implements DensityFunction.SimpleFunction {
   public static final KeyDispatchDataCodec<Vegetation> CODEC_HOLDER = KeyDispatchDataCodec
       .of(RecordCodecBuilder.mapCodec(instance -> instance.group(
-          DensityFunction.HOLDER_HELPER_CODEC.fieldOf("temperature").forGetter(Vegetation::temperature),
-          DensityFunction.HOLDER_HELPER_CODEC.fieldOf("noise").forGetter(Vegetation::noise))
+          DensityFunction.HOLDER_HELPER_CODEC.fieldOf("shift").forGetter(Vegetation::shift))
           .apply(instance, Vegetation::new)));
 
   public double compute(DensityFunction.FunctionContext pos) {
     if (Util.isOutside(pos, Worldgen.R_BLOCKS))
       return 0;
 
-    double temp = this.temperature.compute(pos);
-    double noise = this.noise.compute(pos);
-    double raw = Util.lat(pos) / (2d * Worldgen.CR_BLOCKS);
+    double raw = Util.rotX(pos) / Worldgen.CR_BLOCKS;
+    double shift = this.shift.compute(new SinglePointContext((int) (Util.rotX(pos) / 10.), 0, (int) Util.rotZ(pos)));
 
-    return Mth.clamp(Mth.lerp(temp * temp, raw / 1.75, raw) + noise, -1, 1);
+    return Mth.clamp(raw + shift, -1, 1);
   }
 
   @Override
@@ -36,7 +34,7 @@ public record Vegetation(DensityFunction temperature, DensityFunction noise) imp
 
   @Override
   public DensityFunction mapAll(Visitor visitor) {
-    return visitor.apply(new Vegetation(temperature.mapAll(visitor), noise.mapAll(visitor)));
+    return visitor.apply(new Vegetation(shift.mapAll(visitor)));
   }
 
   @Override
