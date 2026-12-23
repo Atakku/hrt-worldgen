@@ -1,0 +1,1 @@
+{"dimension":"minecraft:overworld","parameters":{"humidity":[0.4,0.6],"tectonic:__constants/noise/continents":[0.4,2.0],"temperature":[0.66,0.73]},"replacement":"regions_unexplored:joshua_desert","targets":"#hrt_worldgen:surface_targets","type":"lithostitched:replace_partially"}

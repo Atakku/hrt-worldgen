@@ -1,0 +1,1 @@
+{"dimension":"minecraft:overworld","parameters":{"humidity":[-0.2,0.0],"tectonic:__constants/noise/continents":[0.4,2.0],"temperature":[-0.68,-0.61]},"replacement":"regions_unexplored:icy_heights","targets":"#hrt_worldgen:surface_targets","type":"lithostitched:replace_partially"}

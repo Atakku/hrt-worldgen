@@ -59,7 +59,7 @@ fn main() {
     })
   }) {
     let name = flat_palette.get(&i.to_lowercase()).expect(&format!("idk what {i} is"));
-    save(json!({
+    save(format!("{name}_{t:?}_{v:?}"), json!({
       "type": "lithostitched:replace_partially",
       "dimension": "minecraft:overworld",
       "targets": "#hrt_worldgen:surface_targets",
@@ -90,7 +90,7 @@ fn main() {
       .collect();
     let raw_cell_id = 1.0 / candidates.len() as f64;
     for (n, name) in candidates.iter().enumerate() {
-      save(json!({
+      save(format!("{name}_{t:?}_{v:?}_{n}"), json!({
         "type": "lithostitched:replace_partially",
         "dimension": "minecraft:overworld",
         "priority": 200,
@@ -127,7 +127,7 @@ fn main() {
   }
 }
 
-fn save(json: serde_json::Value) {
+fn save(name: String, json: serde_json::Value) {
   let data = serde_json::to_string(&json).unwrap();
-  fs::write(format!("{ROOT}/{:x}.json", md5::compute(&data)), data).unwrap();
+  fs::write(format!("{ROOT}/{:x}.json", md5::compute(&name)), data).unwrap();
 }

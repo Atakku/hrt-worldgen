@@ -1,0 +1,1 @@
+{"dimension":"minecraft:overworld","parameters":{"humidity":[0.8,1.0],"tectonic:__constants/noise/continents":[0.4,2.0],"temperature":[0.1,0.2]},"replacement":"minecraft:dark_forest","targets":"#hrt_worldgen:surface_targets","type":"lithostitched:replace_partially"}

@@ -1,0 +1,1 @@
+{"dimension":"minecraft:overworld","parameters":{"humidity":[-0.6,-0.4],"tectonic:__constants/noise/continents":[0.4,2.0],"temperature":[-0.45,-0.3]},"replacement":"regions_unexplored:windswept_maple_forest","targets":"#hrt_worldgen:surface_targets","type":"lithostitched:replace_partially"}
