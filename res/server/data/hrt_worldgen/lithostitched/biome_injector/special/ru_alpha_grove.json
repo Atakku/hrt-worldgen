@@ -1,0 +1,13 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "priority": 4000,
+  "targets": "minecraft:mushroom_fields",
+  "replacement": "regions_unexplored:alpha_grove",
+  "parameters": {
+    "temperature": [
+      0.0,
+      1.0
+    ]
+  }
+}
