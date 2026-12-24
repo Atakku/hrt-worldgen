@@ -26,13 +26,13 @@ public final class Util {
     return new Vec3(pos.blockX() + nx * Worldgen.CELL_SIZE / 2f, 0, pos.blockZ() + nz * Worldgen.CELL_SIZE / 2f);
   }
 
-  public static double smoothstep(double start, double end, double x) {
-    return Math.clamp((x - start) / (end - start), 0.0, 1.0);
-  }
-
+  private static final double S = Worldgen.RIVER * 0.8f;
   public static final double minEdge(Vec3 samplePos, List<Vec3> positions) {
-    return positions.stream().skip(1).map(i -> Util.edgeDist(samplePos, positions.get(0), i)).min(Double::compare)
-        .get();
+    Vec3 first = positions.get(0);
+    return positions.stream().skip(1).map(i -> Util.edgeDist(samplePos, first, i)).reduce((p, n) -> {
+      double h = Math.max(S - Math.abs(p - n), 0.0) / S;
+      return Math.min(p, n) - h * h * S * 0.25;
+    }).get();
   }
 
   public static final double edgeDist(Vec3 samplePos, Vec3 a, Vec3 b) {
@@ -79,9 +79,8 @@ public final class Util {
   }
 
   public static final Vec3 getPoint(int cx, int cz) {
-    double shift = cx % 2 == 0 ? Worldgen.CELL_SIZE / 2f : 0;
-    double x = ((sample(cx, cz) - 0.5f) * 0.75f + cx) * Worldgen.CELL_SIZE;
-    double z = ((sample(cz, cx) - 0.5f) * 0.75f + cz) * Worldgen.CELL_SIZE + shift;
+    double x = ((sample(cx, cz) - 0.5f) * 0.85f + cx) * Worldgen.CELL_SIZE;
+    double z = ((sample(cz, cx) - 0.5f) * 0.85f + cz) * Worldgen.CELL_SIZE;
     return new Vec3(x, Math.abs(cx + cz) % 2 - 0.5, z);
   }
 
