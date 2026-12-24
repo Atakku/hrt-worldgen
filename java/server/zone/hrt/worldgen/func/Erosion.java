@@ -33,7 +33,7 @@ public record Erosion(DensityFunction mountain, DensityFunction edgeNoise)
     List<Vec3> positions = Util.getNearestPoints(pos, samplePos).toList();
     Vec3 a = positions.get(0);
 
-    double plateau = Util.sample(a.x, a.z) * 0.1;
+    double plateau = Util.sample(a.x, a.z) * 0.05;
 
     double edgeDist = Util.minEdge(samplePos, positions);
     double riverDist = Math.max(0, edgeDist - Worldgen.RIVER);
@@ -45,7 +45,7 @@ public record Erosion(DensityFunction mountain, DensityFunction edgeNoise)
     double delta = Math.clamp((riverDist - startTresh) / (endTresh - startTresh), 0, 1);
 
     double mountain = this.mountain.compute(pos) * (0.51f + FAC) ;
-    double terrain = Mth.lerp(delta, 0.5, 0.325 - plateau);
+    double terrain = Mth.lerp(delta, 0.5, 0.3275 - plateau);
 
     return Math.copySign(Math.min(mountain, terrain), mountain < terrain + FAC ? -1 : 1);
   }
