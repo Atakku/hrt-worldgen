@@ -1,0 +1,21 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "priority": 2000,
+  "targets": "#hrt_worldgen:cave_targets",
+  "replacement": "regions_unexplored:prismachasm",
+  "parameters": {
+    "depth": [
+      0,
+      1.0
+    ],
+    "tectonic:__constants/noise/continents": [
+      0.4,
+      2.0
+    ],
+    "hrt_worldgen:raw_cell_id": [
+      0.7777,
+      0.8888
+    ]
+  }
+}

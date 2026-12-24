@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:river",
+    "minecraft:frozen_river",
+    "regions_unexplored:cold_river",
+    "regions_unexplored:tropical_river",
+    "regions_unexplored:muddy_river"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "priority": 2000,
+  "targets": "#hrt_worldgen:river_targets",
+  "replacement": "regions_unexplored:tropical_river",
+  "parameters": {
+    "tectonic:__constants/noise/continents": [
+      0.4,
+      2.0
+    ],
+    "hrt_worldgen:raw_temperature": [
+      0.55,
+      1.0
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "priority": 2000,
+  "targets": "#hrt_worldgen:cave_targets",
+  "replacement": "minecraft:deep_dark",
+  "parameters": {
+    "depth": [
+      0,
+      1.0
+    ],
+    "tectonic:__constants/noise/continents": [
+      0.4,
+      2.0
+    ],
+    "hrt_worldgen:raw_cell_id": [
+      0,
+      0.1111
+    ]
+  }
+}
