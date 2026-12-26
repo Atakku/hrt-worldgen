@@ -1,4 +1,7 @@
 {
-  "type": "hrt_worldgen:vegetation",
-  "shift": "hrt_worldgen:noise/vegetation"
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "hrt_worldgen:vegetation",
+    "shift": "hrt_worldgen:noise/vegetation"
+  }
 }

@@ -1,5 +1,8 @@
 {
-  "type": "hrt_worldgen:erosion",
-  "mountain": "hrt_worldgen:mountain",
-  "edge_noise": "hrt_worldgen:noise/edge"
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "hrt_worldgen:erosion",
+    "mountain": "hrt_worldgen:mountain",
+    "edge_noise": "hrt_worldgen:noise/edge"
+  }
 }

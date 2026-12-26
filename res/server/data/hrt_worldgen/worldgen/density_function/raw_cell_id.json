@@ -1,4 +1,7 @@
 {
-  "type": "hrt_worldgen:cell_id",
-  "edge_noise": "hrt_worldgen:noise/edge"
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "hrt_worldgen:cell_id",
+    "edge_noise": "hrt_worldgen:noise/edge"
+  }
 }

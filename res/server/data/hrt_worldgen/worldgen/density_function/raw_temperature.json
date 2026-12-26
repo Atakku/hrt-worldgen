@@ -1,4 +1,7 @@
 {
-  "type": "hrt_worldgen:temperature",
-  "shift": "hrt_worldgen:noise/temperature"
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "hrt_worldgen:temperature",
+    "shift": "hrt_worldgen:noise/temperature"
+  }
 }
