@@ -2,10 +2,7 @@
   "type": "lithostitched:replace_partially",
   "dimension": "minecraft:overworld",
   "priority": 3000,
-  "targets": [
-    "minecraft:deep_lukewarm_ocean",
-    "minecraft:warm_ocean"
-  ],
+  "targets": "minecraft:warm_ocean",
   "replacement": "regions_unexplored:rocky_reef",
   "parameters": {
     "hrt_worldgen:raw_temperature": [
@@ -13,8 +10,8 @@
       0.7
     ],
     "depth": [
-      -1.0,
-      -0.3
+      -0.3,
+      1.0
     ]
   }
 }

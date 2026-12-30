@@ -1,7 +1,7 @@
 {
   "type": "lithostitched:replace_partially",
   "dimension": "minecraft:overworld",
-  "priority": 100,
+  "priority": 50,
   "targets": "#hrt_worldgen:mountain_targets",
   "replacement": "minecraft:eroded_badlands",
   "parameters": {
@@ -18,7 +18,7 @@
       0.75
     ],
     "tectonic:__constants/noise/continents": [
-      0.4,
+      0.6,
       2.0
     ]
   }
