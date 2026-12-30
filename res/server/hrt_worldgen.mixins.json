@@ -4,8 +4,10 @@
   "compatibilityLevel": "JAVA_21",
   "client": [],
   "mixins": [
+    "AccessorSurfaceRulesContext",
     "MixinChunkGenerator",
-    "MixinNoiseBasedChunkGenerator"
+    "MixinNoiseBasedChunkGenerator",
+    "MixinSteepMaterialCondition"
   ],
   "injectors": {
     "defaultRequire": 1
